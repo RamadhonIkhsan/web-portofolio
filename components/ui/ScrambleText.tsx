@@ -2,6 +2,7 @@
 import React, { useRef } from "react";
 import { useScramble, UseScrambleOptions } from "@/hooks/useScramble";
 export interface ScrambleTextProps extends Omit<UseScrambleOptions, "text"> {
+    id?: string;
     text: string;
     as?: "h1" | "h2" | "h3" | "h4" | "p" | "div";
     className?: string;
@@ -9,6 +10,7 @@ export interface ScrambleTextProps extends Omit<UseScrambleOptions, "text"> {
     alignJustify?: boolean;
 }
 export function ScrambleText({
+    id,
     text,
     as: Component = "div",
     className = "",
@@ -22,7 +24,6 @@ export function ScrambleText({
     triggerRef,
 }: ScrambleTextProps) {
     const containerRef = useRef<HTMLDivElement>(null);
-    // Bind scramble hook to the container
     useScramble(containerRef, {
         text,
         mode,
@@ -32,14 +33,11 @@ export function ScrambleText({
         duration,
         triggerRef,
     });
-    // Tokenize text into words preserving word boundaries
     const words = text.trim().split(/\s+/);
 
     return (
-        <Component className={`relative w-full ${className}`} style={style}>
-            {/* 1. Accessible Screen Reader Text */}
+        <Component id={id} className={`relative w-full ${className}`} style={style}>
             <span className="sr-only">{text}</span>
-            {/* 2. Visual Animated Display with Locked Char Spans */}
             <div
                 ref={containerRef}
                 aria-hidden="true"

@@ -22,7 +22,6 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
   const [lenisInstance, setLenisInstance] = useState<Lenis | null>(null);
 
   useEffect(() => {
-    // Initialize Lenis smooth scroll instance
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -37,7 +36,6 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
       setLenisInstance(lenis);
     });
 
-    // Sync Lenis with GSAP ScrollTrigger
     lenis.on("scroll", ScrollTrigger.update);
 
     const tickerCallback = (time: number) => {
@@ -47,10 +45,8 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
     gsap.ticker.add(tickerCallback);
     gsap.ticker.lagSmoothing(0);
 
-    // Refresh ScrollTrigger to calculate correct layout
     ScrollTrigger.refresh();
 
-    // Ensure ScrollTrigger refreshes accurately after fonts, window assets, and preloader ready
     const handleRefresh = () => {
       ScrollTrigger.refresh();
     };
@@ -63,7 +59,6 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
     window.addEventListener("ready", handleRefresh);
     window.addEventListener("resize", handleRefresh);
 
-    // Destroy Lenis and remove ticker on unmount
     return () => {
       window.removeEventListener("load", handleRefresh);
       window.removeEventListener("ready", handleRefresh);

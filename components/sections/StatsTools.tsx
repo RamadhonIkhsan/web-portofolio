@@ -19,9 +19,9 @@ interface ToolItem {
 const TOOLS: ToolItem[] = [
   {
     id: "nextjs",
-    name: "NEXT.JS",
-    category: "REACT FRAMEWORK",
-    experience: "APP ROUTER / SSR",
+    name: "REACT & NEXT.JS",
+    category: "FRONTEND",
+    experience: "INTERACTIVE WEB APPS",
     color: "#000000",
     renderMutedIcon: () => (
       <svg className="w-8 h-8 fill-current text-[var(--fg)] opacity-50" viewBox="0 0 180 180">
@@ -57,8 +57,8 @@ const TOOLS: ToolItem[] = [
   {
     id: "laravel",
     name: "LARAVEL",
-    category: "PHP ARCHITECTURE",
-    experience: "APIS & WORKERS",
+    category: "FULLSTACK",
+    experience: "BACKEND & API INTEGRATION",
     color: "#FF2D20",
     renderMutedIcon: () => (
       <svg className="w-8 h-8 fill-current text-[var(--fg)] opacity-50" viewBox="0 0 24 24">
@@ -73,9 +73,9 @@ const TOOLS: ToolItem[] = [
   },
   {
     id: "tailwind",
-    name: "TAILWIND",
-    category: "STYLING SYSTEM",
-    experience: "ZERO-RUNTIME CSS",
+    name: "TAILWIND & SCSS",
+    category: "STYLING & UI/UX",
+    experience: "RESPONSIVE DESIGN",
     color: "#06B6D4",
     renderMutedIcon: () => (
       <svg className="w-8 h-8 fill-current text-[var(--fg)] opacity-50" viewBox="0 0 24 24">
@@ -91,8 +91,8 @@ const TOOLS: ToolItem[] = [
   {
     id: "antdesign",
     name: "ANT DESIGN",
-    category: "ENTERPRISE UI",
-    experience: "SYSTEM DESIGN",
+    category: "DESIGN SYSTEM",
+    experience: "CUSTOM COMPONENT LIBRARY",
     color: "#1677FF",
     renderMutedIcon: () => (
       <svg className="w-8 h-8 fill-current text-[var(--fg)] opacity-50" viewBox="0 0 1024 1024">
@@ -107,9 +107,9 @@ const TOOLS: ToolItem[] = [
   },
   {
     id: "git",
-    name: "GIT",
-    category: "VERSION CONTROL",
-    experience: "CI/CD WORKFLOWS",
+    name: "GIT & CI/CD",
+    category: "DEVOPS & TOOLS",
+    experience: "AUTOMATED DEPLOYMENTS",
     color: "#F05032",
     renderMutedIcon: () => (
       <svg className="w-8 h-8 fill-current text-[var(--fg)] opacity-50" viewBox="0 0 24 24">
@@ -125,8 +125,8 @@ const TOOLS: ToolItem[] = [
   {
     id: "docker",
     name: "DOCKER",
-    category: "CONTAINERIZATION",
-    experience: "MICROSERVICES / OPS",
+    category: "DEVOPS & TOOLS",
+    experience: "PRODUCTION ENVIRONMENTS",
     color: "#2496ED",
     renderMutedIcon: () => (
       <svg className="w-8 h-8 fill-current text-[var(--fg)] opacity-50" viewBox="0 0 24 24">
@@ -154,10 +154,6 @@ export function StatsTools() {
     if (!wrapper || !section || !grid) return;
 
     const ctx = gsap.context(() => {
-      // ------------------------------------------------------------------
-      // 1. Synchronized CSS Variable Colors for Text & Borders
-      // Scrubbed concurrently with the pixelated canvas transition
-      // ------------------------------------------------------------------
       if (prefersReducedMotion) {
         gsap.set(wrapper, {
           "--fg": "#0a0a0a",
@@ -196,9 +192,6 @@ export function StatsTools() {
         );
       }
 
-      // ------------------------------------------------------------------
-      // 2. Entrance Animation: Cards stagger alternating from left/right
-      // ------------------------------------------------------------------
       const cardElements = grid.querySelectorAll<HTMLElement>(".stat-card-item");
 
       if (prefersReducedMotion) {
@@ -238,7 +231,6 @@ export function StatsTools() {
       style={{
         backgroundColor: "#0a0a0a",
         color: "var(--fg, #ffffff)",
-        // Initial fallback tokens
         ["--fg" as string]: "#ffffff",
         ["--border-color" as string]: "rgba(255, 255, 255, 0.16)",
         ["--card-bg" as string]: "rgba(10, 10, 10, 0.8)",
@@ -247,37 +239,32 @@ export function StatsTools() {
         ["--badge-bg" as string]: "rgba(255, 255, 255, 0.08)",
       }}
     >
-      {/* Pixelated Square Blocks Transition Canvas (z-0) */}
       <PixelMosaicCanvas triggerRef={sectionRef} />
 
-      {/* Main Section Content (z-10 relative) */}
       <section
         ref={sectionRef}
         id="stats-tools"
         aria-labelledby="stats-tools-title"
         className="relative z-10 min-h-screen w-full flex flex-col justify-between p-6 sm:p-12 lg:p-16 border-b border-[var(--border-color)]"
       >
-        {/* Top Telemetry Header */}
         <div className="flex items-center justify-between text-xs uppercase tracking-widest font-hud border-b border-[var(--border-color)] pb-4 mb-8">
           <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-current animate-pulse" />
+            <span className="h-2 w-2 bg-current" />
             <h2 id="stats-tools-title" className="font-semibold text-xs tracking-widest uppercase">
-              [ 03 // METRICS &amp; PRIMARY TOOLING ]
+              [ 02 // TECH STACK &amp; EXPERIENCE ]
             </h2>
           </div>
           <div className="hidden sm:flex items-center gap-4 text-[var(--dim)]">
-            <span>PIXELATED TRANSITION</span>
+            <span>FRONTEND &amp; FULLSTACK</span>
             <span>|</span>
-            <span>MODULAR MATRIX</span>
+            <span>DEVOPS &amp; UI/UX</span>
           </div>
         </div>
 
-        {/* Folder Tab Cards Grid */}
         <div
           ref={gridRef}
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 my-auto py-6"
         >
-          {/* Card 1: 20+ / products shipped */}
           <div
             className="stat-card-item group relative p-[1px] transition-transform duration-300 hover:-translate-y-1 shadow-lg"
             style={{
@@ -286,7 +273,7 @@ export function StatsTools() {
             }}
           >
             <div
-              className="h-full w-full p-6 sm:p-8 flex flex-col justify-between min-h-[220px] backdrop-blur-md"
+              className="h-full w-full p-6 sm:p-8 flex flex-col justify-between min-h-[220px]"
               style={{
                 clipPath: "polygon(0 19px, 19px 0, 100% 0, 100% 100%, 0 100%)",
                 backgroundColor: "var(--card-bg)",
@@ -294,50 +281,49 @@ export function StatsTools() {
             >
               <div className="flex items-center justify-between">
                 <span className="font-hud text-[11px] uppercase tracking-widest text-[var(--dim)]">
-                  [ 01 // METRIC ]
+                  [ 01 // PRODUCTION ]
                 </span>
                 <span className="text-[10px] font-hud px-2 py-0.5 rounded-none border border-[var(--border-color)] bg-[var(--badge-bg)] text-[var(--fg)]">
-                  DEPLOYED
+                  ENTERPRISE
                 </span>
               </div>
 
               <div className="my-auto py-4">
                 <div className="font-display text-6xl sm:text-7xl font-bold tracking-tight text-[var(--fg)]">
-                  <RollingNumber value={20} suffix="+" />
+                  <RollingNumber value={10} suffix="+" />
                 </div>
               </div>
 
               <div>
                 <h3 className="font-hud text-sm font-semibold uppercase tracking-wider text-[var(--fg)]">
-                  PRODUCTS SHIPPED
+                  ENTERPRISE DOMAINS
                 </h3>
                 <p className="font-hud text-[11px] text-[var(--dim)] mt-1">
-                  ENTERPRISE PORTALS & KINETIC PLATFORMS
+                  BANKING, BSMR, RECONCILIATION, CMS, HR &amp; QC
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Card 2: 5+ / years of experience (Highlighted: Blue background, white text) */}
           <div
             className="stat-card-item group relative p-[1px] transition-transform duration-300 hover:-translate-y-1 shadow-xl"
             style={{
               clipPath: "polygon(0 20px, 20px 0, 100% 0, 100% 100%, 0 100%)",
-              backgroundColor: "rgba(29, 78, 216, 0.5)",
+              backgroundColor: "var(--purple)",
             }}
           >
             <div
-              className="h-full w-full p-6 sm:p-8 flex flex-col justify-between min-h-[220px] bg-[#1d4ed8] text-white shadow-xl backdrop-blur-md"
+              className="h-full w-full p-6 sm:p-8 flex flex-col justify-between min-h-[220px] bg-[var(--purple)] text-white shadow-xl"
               style={{
                 clipPath: "polygon(0 19px, 19px 0, 100% 0, 100% 100%, 0 100%)",
               }}
             >
               <div className="flex items-center justify-between">
-                <span className="font-hud text-[11px] uppercase tracking-widest text-white/80">
-                  [ 02 // HIGHLIGHT ]
+                <span className="font-hud text-[11px] uppercase tracking-widest text-white/85">
+                  [ 02 // TENURE ]
                 </span>
                 <span className="text-[10px] font-hud px-2 py-0.5 rounded-none border border-white/30 bg-white/10 text-white font-medium">
-                  TENURE
+                  VERIFIED CV
                 </span>
               </div>
 
@@ -351,14 +337,13 @@ export function StatsTools() {
                 <h3 className="font-hud text-sm font-semibold uppercase tracking-wider text-white">
                   YEARS OF EXPERIENCE
                 </h3>
-                <p className="font-hud text-[11px] text-white/80 mt-1">
-                  FULL-STACK SYSTEMS // 2020 — PRESENT
+                <p className="font-hud text-[11px] text-white/85 mt-1">
+                  FRONTEND &amp; FULLSTACK // 2021 - PRESENT
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Cards 3–8: 6 Tool Cards */}
           {TOOLS.map((tool, idx) => (
             <div
               key={tool.id}
@@ -369,32 +354,27 @@ export function StatsTools() {
               }}
             >
               <div
-                className="h-full w-full p-6 sm:p-8 flex flex-col justify-between min-h-[220px] backdrop-blur-md"
+                className="h-full w-full p-6 sm:p-8 flex flex-col justify-between min-h-[220px]"
                 style={{
                   clipPath: "polygon(0 19px, 19px 0, 100% 0, 100% 100%, 0 100%)",
                   backgroundColor: "var(--card-bg)",
                 }}
               >
-                {/* Card Top: Index and Crossfading SVG Icons */}
                 <div className="flex items-start justify-between">
                   <span className="font-hud text-[11px] uppercase tracking-widest text-[var(--dim)]">
-                    {/* [ 0{idx + 3} // STACK ] */}
+                    {`[ 0${idx + 3} // STACK ]`}
                   </span>
 
-                  {/* Dual SVG Icons with Crossfade on Hover */}
                   <div className="relative w-8 h-8 flex items-center justify-center">
-                    {/* Default Muted Icon */}
                     <div className="absolute inset-0 flex items-center justify-center transition-opacity duration-300 opacity-100 group-hover:opacity-0 pointer-events-none">
                       {tool.renderMutedIcon()}
                     </div>
-                    {/* Hover Colored Icon */}
                     <div className="absolute inset-0 flex items-center justify-center transition-all duration-300 opacity-0 group-hover:opacity-100 group-hover:scale-110 pointer-events-none">
                       {tool.renderColoredIcon()}
                     </div>
                   </div>
                 </div>
 
-                {/* Card Middle: Tool Name */}
                 <div className="my-auto py-2">
                   <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[var(--fg)] group-hover:tracking-normal transition-all">
                     {tool.name}
@@ -404,23 +384,20 @@ export function StatsTools() {
                   </div>
                 </div>
 
-                {/* Card Bottom: Technical Tag */}
                 <div className="pt-2 border-t border-[var(--border-color)] flex items-center justify-between text-[10px] font-hud text-[var(--dim)]">
                   <span>{tool.experience}</span>
-                  <span className="group-hover:text-[var(--fg)] transition-colors">↗</span>
                 </div>
               </div>
             </div>
           ))}
         </div>
 
-        {/* Section Bottom Telemetry Bar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-[var(--border-color)] font-hud text-xs text-[var(--dim)]">
-          <div>TOTAL PRIMARY ARSENAL // 08 PRODUCTION UNITS</div>
+          <div>ADDITIONAL SKILLS // FRAMER MOTION · DESIGN SYSTEM · DEBUGGING</div>
           <div className="flex items-center gap-3">
-            <span>PIXEL MOSAIC DECODE</span>
+            <span>STMIK JABAR // B.ENG INFORMATICS</span>
             <span>|</span>
-            <span className="font-semibold text-[var(--fg)]">MODULAR LIME GRID</span>
+            <span className="font-semibold text-[var(--fg)]">GPA 3.52 / 4.00</span>
           </div>
         </div>
       </section>

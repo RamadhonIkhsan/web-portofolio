@@ -12,13 +12,6 @@ export interface ScrollAnimationSetupContext {
 
 export type AnimationSetupCallback = (ctx: ScrollAnimationSetupContext) => void | (() => void);
 
-/**
- * Standard hook for scroll-driven animations adhering to all project rules:
- * 1. Checks `useReducedMotion` before initializing rich motion.
- * 2. Scopes all animations inside `gsap.context()` and automatically reverts on unmount.
- * 3. Provides `gsap.matchMedia()` / `ScrollTrigger.matchMedia()` for responsive variants.
- * 4. Animates strictly transform (x, y, scale, rotation) and opacity.
- */
 export function useScrollAnimation<T extends HTMLElement = HTMLDivElement>(
   setup: AnimationSetupCallback,
   dependencies: unknown[] = []
@@ -30,7 +23,6 @@ export function useScrollAnimation<T extends HTMLElement = HTMLDivElement>(
     const element = containerRef.current;
     if (!element) return;
 
-    // Create isolated GSAP context
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
 
@@ -42,7 +34,7 @@ export function useScrollAnimation<T extends HTMLElement = HTMLDivElement>(
     }, element);
 
     return () => {
-      ctx.revert(); // Reverts all animations and kills associated ScrollTriggers
+      ctx.revert();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [prefersReducedMotion, ...dependencies]);

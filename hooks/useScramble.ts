@@ -29,11 +29,14 @@ export function useScramble(
 ) {
     const prefersReducedMotion = useReducedMotion();
     const optionsRef = useRef(options);
-    optionsRef.current = options;
+
+    useEffect(() => {
+        optionsRef.current = options;
+    }, [options]);
+
     useEffect(() => {
         const container = containerRef.current;
         if (!container) return;
-        // Accessibility check: immediately render clean text on reduced motion
         if (prefersReducedMotion) {
             const charElements = container.querySelectorAll<HTMLSpanElement>(".scramble-char");
             charElements.forEach((el) => {
@@ -48,13 +51,12 @@ export function useScramble(
         let rafId: number | null = null;
         let stInstance: ScrollTrigger | null = null;
         let tweenInstance: gsap.core.Tween | null = null;
-        // Function to measure layout, group by offsetTop, and lock span widths
+        // Group words by offsetTop into visual lines and lock character widths to prevent layout shift.
         const setupLayout = () => {
             const wordElements = Array.from(
                 container.querySelectorAll<HTMLSpanElement>(".scramble-word")
             );
             if (wordElements.length === 0) return;
-            // 1. Group words into visual lines based on their offsetTop
             const lines: HTMLSpanElement[][] = [];
             let currentLine: HTMLSpanElement[] = [];
             let currentTop = -1;
@@ -73,11 +75,8 @@ export function useScramble(
                 lines.push(currentLine);
             }
 
-            const totalLines = lines.length;
-            // 2. Measure every character width and lock it via inline style
             charItems = [];
             lines.forEach((lineWords, lineIdx) => {
-                // Collect all character spans in this line
                 const lineChars: HTMLSpanElement[] = [];
                 lineWords.forEach((w) => {
                     const chars = Array.from(w.querySelectorAll<HTMLSpanElement>(".scramble-char"));
@@ -87,14 +86,12 @@ export function useScramble(
                 lineChars.forEach((charEl, cIdx) => {
                     const realChar = charEl.getAttribute("data-char") || charEl.textContent || "";
 
-                    // Measure exact width
                     const rect = charEl.getBoundingClientRect();
                     const measuredWidth = Math.ceil(rect.width * 100) / 100;
                     if (measuredWidth > 0) {
                         charEl.style.width = `${measuredWidth}px`;
                         charEl.style.textAlign = "center";
                     }
-                    // Random jitter between -0.05 and +0.05
                     const jitter = (Math.random() - 0.5) * 0.08;
                     const rawThreshold = totalCharsInLine > 1 ? cIdx / totalCharsInLine : 0;
                     const threshold = Math.max(0, Math.min(0.98, rawThreshold + jitter));
@@ -114,7 +111,6 @@ export function useScramble(
 
         setupLayout();
 
-        // Batch update state for performance
         let pendingProgress = 0;
         const applyScramble = () => {
             rafId = null;
@@ -124,7 +120,6 @@ export function useScramble(
                 ...charItems.map((c) => c.lineIndex + 1)
             );
             charItems.forEach((item) => {
-                // Calculate progress for this character's specific line [lineIndex / totalLines, (lineIndex + 1) / totalLines]
                 const lineStart = item.lineIndex / totalLines;
                 const lineEnd = (item.lineIndex + 1) / totalLines;
                 let lineProgress = 0;
@@ -144,11 +139,9 @@ export function useScramble(
                         item.lastGlyph = item.realChar;
                     }
                 } else {
-                    // If was previously resolved (user scrolled back up), mark unresolved
                     if (item.isResolved) {
                         item.isResolved = false;
                     }
-                    // Active scramble before resolving: pick random glyph in lime
                     const randomGlyph =
                         SCRAMBLE_GLYPHS[Math.floor(Math.random() * SCRAMBLE_GLYPHS.length)];
                     if (item.lastGlyph !== randomGlyph) {
@@ -166,9 +159,7 @@ export function useScramble(
                 rafId = requestAnimationFrame(applyScramble);
             }
         };
-        // ------------------------------------------------------------------
-        // ScrollTrigger Binding
-        // ------------------------------------------------------------------
+
         const {
             mode = "scroll",
             scrub = 0.6,
@@ -195,7 +186,6 @@ export function useScramble(
                 },
             });
         } else {
-            // Default: scrub mode
             stInstance = ScrollTrigger.create({
                 trigger: triggerElement,
                 start,
@@ -207,7 +197,6 @@ export function useScramble(
             });
         }
 
-        // Handle viewport resize: re-measure word lines without full rerender
         let resizeTimer: NodeJS.Timeout;
         const handleResize = () => {
             clearTimeout(resizeTimer);

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useMemo, useRef } from "react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
@@ -22,10 +22,11 @@ export function RollingNumber({
   const containerRef = useRef<HTMLSpanElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
-  // Parse string / number into clean digit array and suffix
   const strVal = String(value);
-  const numericMatch = strVal.match(/\d+/);
-  const rawDigits = numericMatch ? numericMatch[0].split("") : ["0"];
+  const rawDigits = useMemo(() => {
+    const numericMatch = strVal.match(/\d+/);
+    return numericMatch ? numericMatch[0].split("") : ["0"];
+  }, [strVal]);
   const derivedSuffix = suffix || (strVal.includes("+") ? "+" : "");
 
   useEffect(() => {
@@ -43,7 +44,6 @@ export function RollingNumber({
       return;
     }
 
-    // Set initial position to 0
     gsap.set(strips, { yPercent: 0 });
 
     const st = ScrollTrigger.create({
@@ -70,13 +70,11 @@ export function RollingNumber({
 
   return (
     <span ref={containerRef} className={`inline-flex items-baseline ${className}`}>
-      {/* Screen reader accessible label */}
       <span className="sr-only">
         {rawDigits.join("")}
         {derivedSuffix}
       </span>
 
-      {/* Visual Odometer Rolls */}
       <span aria-hidden="true" className="inline-flex items-baseline">
         {rawDigits.map((_, idx) => (
           <span

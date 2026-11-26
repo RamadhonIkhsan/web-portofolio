@@ -246,22 +246,20 @@ export function Preloader() {
       aria-label="Application loading progress"
       className="fixed inset-0 z-[9999] flex flex-col justify-between bg-[#080808] p-6 sm:p-12 lg:p-16 text-white select-none pointer-events-auto"
     >
-      {/* Top HUD Telemetry */}
       <div className="flex items-center justify-between font-hud text-[11px] uppercase tracking-[0.2em] text-[var(--text-dim)]">
         <div className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-[var(--lime)] animate-ping" />
-          <span>RIP // INITIALIZING SYSTEM</span>
+          <span className="h-2 w-2 bg-[var(--lime)]" />
+          <span>RAMADHON IKHSAN PRASETYA // PORTFOLIO</span>
         </div>
         <div className="hidden sm:flex items-center gap-4">
-          <span>FONTS: {fontsLoaded ? "[ READY ]" : "[ SYNCING ]"}</span>
-          <span>ASSETS: {imagesLoaded ? "[ READY ]" : "[ QUEUED ]"}</span>
+          <span>FONTS: {fontsLoaded ? "[ READY ]" : "[ LOADING ]"}</span>
+          <span>ASSETS: {imagesLoaded ? "[ READY ]" : "[ LOADING ]"}</span>
         </div>
       </div>
 
-      {/* Main Counter Display */}
       <div className="my-auto w-full max-w-5xl">
         <div className="font-hud text-xs sm:text-sm uppercase tracking-widest text-[var(--lime)] mb-3">
-          [ 00 // BUFFERING RUNTIME ARTIFACTS ]
+          [ 00 // LOADING PORTFOLIO ASSETS ]
         </div>
 
         <div className="flex items-baseline gap-2 sm:gap-4">
@@ -273,23 +271,21 @@ export function Preloader() {
           </span>
         </div>
 
-        {/* Tactical 1px progress track */}
         <div className="relative mt-6 sm:mt-8 h-[2px] w-full bg-white/10 overflow-hidden">
           <div
             ref={progressBarRef}
-            className="h-full bg-[var(--lime)] transition-all duration-75 ease-out shadow-[0_0_12px_var(--lime)]"
+            className="h-full bg-[var(--lime)] transition-all duration-75 ease-out"
             style={{ width: "0%" }}
           />
         </div>
       </div>
 
-      {/* Bottom HUD Diagnostics */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-hud text-[11px] uppercase tracking-[0.2em] text-[var(--text-dim)] border-t border-white/10 pt-6">
-        <div>LOCATION: SUMEDANG, WEST JAVA, INDONESIA</div>
+        <div>PARAKANMUNCANG, KEC. CIMANGGUNG, KAB. SUMEDANG</div>
         <div className="flex items-center gap-3">
-          <span>120FPS GPU COMPOSITOR</span>
+          <span>FRONTEND &amp; FULLSTACK DEVELOPER</span>
           <span className="text-white/20">|</span>
-          <span className="text-[var(--lime)]">OPTIMIZED // 0MS JANK</span>
+          <span className="text-[var(--lime)]">REACT.JS · NEXT.JS · LARAVEL</span>
         </div>
       </div>
     </aside>

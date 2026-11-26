@@ -282,7 +282,7 @@ export const PixelReveal: React.FC<PixelRevealProps> = ({
               className="w-full h-full bg-[var(--purple)] transition-opacity duration-300"
               style={{ 
                 opacity: 0,
-                transitionDelay: `${gridDelays.current[i] * 500}ms`
+                transitionDelay: `${((i % cols) / cols) * 150}ms`
               }}
             />
           ))}

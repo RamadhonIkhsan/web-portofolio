@@ -17,7 +17,6 @@ const FADE_DURATION = 0.6; // 600ms volume fade
 const AMBIENT_TARGET_VOLUME = 0.18;
 
 export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  // Default is always OFF as specified
   const [isMuted, setIsMuted] = useState<boolean>(true);
   const userHasInteractedRef = useRef<boolean>(false);
   const ambientRef = useRef<HTMLAudioElement | null>(null);
@@ -25,14 +24,14 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const menuRef = useRef<HTMLAudioElement | null>(null);
   const fadeTweenRef = useRef<gsap.core.Tween | null>(null);
 
-  // Initialize audio elements and load stored preference
   useEffect(() => {
-    // Check saved preference from localStorage
     const saved = localStorage.getItem(STORAGE_KEY);
-    const initialMuted = saved !== null ? saved === "true" : true;
-    setIsMuted(initialMuted);
+    if (saved === "false") {
+      requestAnimationFrame(() => {
+        setIsMuted(false);
+      });
+    }
 
-    // Initialize audio elements using standard Audio
     const ambient = new Audio("/audio/ambient-loop.wav");
     ambient.loop = true;
     ambient.volume = 0;
@@ -46,13 +45,12 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     menu.volume = 0.35;
     menuRef.current = menu;
 
-    // Track user gesture to allow playback if preference was unmuted
+    // Defer ambient playback until first user gesture to satisfy browser autoplay policy.
     const handleFirstGesture = () => {
       userHasInteractedRef.current = true;
       window.removeEventListener("pointerdown", handleFirstGesture);
       window.removeEventListener("keydown", handleFirstGesture);
 
-      // If user previously set sound ON, start playing after first user gesture
       if (localStorage.getItem(STORAGE_KEY) === "false" && ambientRef.current) {
         ambientRef.current.play()
           .then(() => {
@@ -81,7 +79,6 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     };
   }, []);
 
-  // Handle mute / unmute state change with 600ms fade
   const applyAudioState = useCallback((muted: boolean, isExplicitGesture: boolean) => {
     const ambient = ambientRef.current;
     if (!ambient) return;

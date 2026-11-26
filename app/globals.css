@@ -22,7 +22,6 @@ body {
   padding: 0;
 }
 
-/* Ensure smooth scroll container behaves properly */
 html.lenis,
 html.lenis body {
   height: auto;
@@ -44,7 +43,6 @@ html.lenis body {
   pointer-events: none;
 }
 
-/* Display & HUD font utility classes */
 .font-display {
   font-family: var(--font-display), sans-serif;
 }
@@ -53,13 +51,30 @@ html.lenis body {
   font-family: var(--font-hud), monospace;
 }
 
-/* Accessibility: Visible Focus Rings */
+a[href],
+button:not(:disabled),
+summary,
+select:not(:disabled),
+label[for],
+[role="button"]:not([aria-disabled="true"]),
+[role="tab"]:not([aria-disabled="true"]),
+[role="switch"]:not([aria-disabled="true"]) {
+  cursor: pointer;
+}
+
+button:disabled,
+select:disabled,
+input:disabled,
+textarea:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
 :focus-visible {
   outline: 2px solid var(--lime);
   outline-offset: 4px;
 }
 
-/* Reduced Motion: Disable all CSS transitions/animations */
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
@@ -74,16 +89,6 @@ html.lenis body {
   }
 }
 
-/* Hide scrollbar for cleaner UI */
-::-webkit-scrollbar {
-  display: none;
-}
-* {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-/* Custom Cursor: Hide native cursor on desktop fine pointer only, preserve on form inputs */
 @media (hover: hover) and (pointer: fine) {
   body.has-custom-cursor,
   body.has-custom-cursor * {

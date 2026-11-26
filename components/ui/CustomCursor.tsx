@@ -27,7 +27,6 @@ export function CustomCursor() {
     isOnInput: false,
   });
 
-  // Check hardware and preference: desktop with hover & fine pointer, no reduced motion
   useEffect(() => {
     if (typeof window === "undefined" || !window.matchMedia) return;
 
@@ -55,7 +54,6 @@ export function CustomCursor() {
     };
   }, []);
 
-  // Manage body class for native cursor hiding
   useEffect(() => {
     if (!isEnabled) {
       document.body.classList.remove("has-custom-cursor");
@@ -69,11 +67,9 @@ export function CustomCursor() {
     };
   }, [isEnabled]);
 
-  // GSAP quickTo mouse follower & event listeners
   useEffect(() => {
     if (!isEnabled || !outerRef.current) return;
 
-    // Smooth lag mouse follower using gsap.quickTo (duration: 0.35, ease: "power3")
     const xTo = gsap.quickTo(outerRef.current, "x", {
       duration: 0.35,
       ease: "power3",
@@ -86,14 +82,12 @@ export function CustomCursor() {
     const updateTargetState = (target: Element | null) => {
       if (!target) return;
 
-      // 1. Keep native cursor on form inputs
       const isInput = Boolean(
         target.closest(
           'input, textarea, select, option, [contenteditable="true"], [data-cursor="native"]'
         )
       );
 
-      // 2. Check for data-cursor states
       const cursorTarget = target.closest<HTMLElement>("[data-cursor]");
       let nextState: CursorState = "default";
       let nextText = "";
@@ -112,7 +106,6 @@ export function CustomCursor() {
         }
       }
 
-      // Avoid unnecessary state updates
       const current = stateRef.current;
       if (
         current.cursorState !== nextState ||
