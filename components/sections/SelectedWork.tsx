@@ -10,86 +10,89 @@ import { useAudio } from "@/components/providers/AudioProvider";
 export interface ProjectCardData {
   id: string;
   title: string;
-  type: "CASE STUDY" | "WEB DESIGN" | "APP DESIGN";
+  type: string;
   image: string;
   href: string;
   yOffset: number;
   year: string;
+  stack: string;
 }
 
 export const PROJECTS: ProjectCardData[] = [
   {
     id: "01",
-    title: "NEO-SYNAPSE INTERFACE",
-    type: "CASE STUDY",
-    image: "/projects/project-1.jpg",
-    href: "https://github.com",
+    title: "Digital Attendance Solution",
+    type: "LIVE",
+    image: "/projects/das.png",
+    href: "https://das.basys.co.id/",
     yOffset: -45,
-    year: "2025",
+    year: "2024",
+    stack: "Next JS, Ant Design",
   },
   {
     id: "02",
-    title: "QUANTUM TRADING TERMINAL",
-    type: "APP DESIGN",
-    image: "/projects/project-1.jpg",
-    href: "https://github.com",
+    title: "System Activity Monitoring",
+    type: "LIVE",
+    image: "/projects/sam.png",
+    href: "https://das.basys.co.id",
     yOffset: 10,
     year: "2024",
+    stack: "Next JS, Ant Design",
   },
-  {
-    id: "03",
-    title: "SPATIAL AUDIO ENGINE",
-    type: "WEB DESIGN",
-    image: "/projects/project-2.jpg",
-    href: "https://github.com",
-    yOffset: 55,
-    year: "2024",
-  },
-  {
-    id: "04",
-    title: "AEROSPACE TELEMETRY HUB",
-    type: "CASE STUDY",
-    image: "/projects/project-1.jpg",
-    href: "https://github.com",
-    yOffset: -50,
-    year: "2024",
-  },
-  {
-    id: "05",
-    title: "HYPERION PROTOCOL",
-    type: "APP DESIGN",
-    image: "/projects/project-2.jpg",
-    href: "https://github.com",
-    yOffset: 5,
-    year: "2023",
-  },
-  {
-    id: "06",
-    title: "CYBERPULSE ARCHITECTURE",
-    type: "WEB DESIGN",
-    image: "/projects/project-1.jpg",
-    href: "https://github.com",
-    yOffset: 60,
-    year: "2023",
-  },
-  {
-    id: "07",
-    title: "KINETIC ARTISTRY V2",
-    type: "CASE STUDY",
-    image: "/projects/project-2.jpg",
-    href: "https://github.com",
-    yOffset: -40,
-    year: "2023",
-  },
-  {
-    id: "08",
-    title: "AUTONOMOUS VECTOR LAB",
-    type: "APP DESIGN",
-    image: "/projects/project-1.jpg",
-    href: "https://github.com",
-    yOffset: 25,
-    year: "2022",
-  },
+  // {
+  //   id: "03",
+  //   title: "SPATIAL AUDIO ENGINE",
+  //   type: "WEB DESIGN",
+  //   image: "/projects/project-2.jpg",
+  //   href: "https://github.com",
+  //   yOffset: 55,
+  //   year: "2024",
+  // },
+  // {
+  //   id: "04",
+  //   title: "AEROSPACE TELEMETRY HUB",
+  //   type: "CASE STUDY",
+  //   image: "/projects/project-1.jpg",
+  //   href: "https://github.com",
+  //   yOffset: -50,
+  //   year: "2024",
+  // },
+  // {
+  //   id: "05",
+  //   title: "HYPERION PROTOCOL",
+  //   type: "APP DESIGN",
+  //   image: "/projects/project-2.jpg",
+  //   href: "https://github.com",
+  //   yOffset: 5,
+  //   year: "2023",
+  // },
+  // {
+  //   id: "06",
+  //   title: "CYBERPULSE ARCHITECTURE",
+  //   type: "WEB DESIGN",
+  //   image: "/projects/project-1.jpg",
+  //   href: "https://github.com",
+  //   yOffset: 60,
+  //   year: "2023",
+  // },
+  // {
+  //   id: "07",
+  //   title: "KINETIC ARTISTRY V2",
+  //   type: "CASE STUDY",
+  //   image: "/projects/project-2.jpg",
+  //   href: "https://github.com",
+  //   yOffset: -40,
+  //   year: "2023",
+  // },
+  // {
+  //   id: "08",
+  //   title: "AUTONOMOUS VECTOR LAB",
+  //   type: "APP DESIGN",
+  //   image: "/projects/project-1.jpg",
+  //   href: "https://github.com",
+  //   yOffset: 25,
+  //   year: "2022",
+  // },
 ];
 
 export function SelectedWork() {
@@ -265,7 +268,7 @@ export function SelectedWork() {
           </p>
 
           <a
-            href="https://github.com"
+            href="https://github.com/RamadhonIkhsan"
             target="_blank"
             rel="noopener noreferrer"
             onMouseEnter={playClick}
@@ -334,7 +337,7 @@ export function SelectedWork() {
               >
                 {/* 16:10 Thumbnail Viewport */}
                 <div className="relative aspect-[16/10] w-full overflow-hidden border border-black/20 bg-black/10 shadow-lg">
-                  <div className="relative w-[calc(100%+60px)] h-full -ml-[30px] overflow-hidden">
+                  <div className="relative w-[calc(100%+100px)] h-full -ml-[30px] overflow-hidden">
                     <div className="card-parallax-image relative w-full h-full will-change-transform">
                       <PixelReveal
                         src={project.image}
@@ -367,7 +370,7 @@ export function SelectedWork() {
                       {project.title}
                     </h3>
                     <div className="font-hud text-xs text-black/85 font-medium uppercase tracking-wider mt-1">
-                      REL: {project.year} || SYSTEM
+                      REL: {project.year} || {project.stack}
                     </div>
                   </div>
 

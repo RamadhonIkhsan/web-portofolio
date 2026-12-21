@@ -4,7 +4,7 @@ import React, { useRef } from "react";
 import { ScrambleText } from "@/components/ui/ScrambleText";
 
 const MANIFESTO_STATEMENT =
-  "OVER 5 YEARS OF EXPERTISE IN BUILDING INTERACTIVE WEB APPLICATIONS USING REACT.JS AND NEXT.JS FOR FRONTEND, AND LARAVEL FOR FULLSTACK. EXPERIENCED IN CI/CD AND DOCKER FOR DEPLOYMENT IN PRODUCTION ENVIRONMENTS.";
+  "OVER 5 YEARS OF EXPERTISE IN BUILDING INTERACTIVE WEB APPLICATIONS USING REACT.JS AND NEXT.JS AND LARAVEL. EXPERIENCED IN CI/CD AND DOCKER FOR DEPLOYMENT IN PRODUCTION ENVIRONMENTS.";
 
 export function Manifesto() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -22,7 +22,7 @@ export function Manifesto() {
           <span className="text-[var(--purple-light)] font-semibold">[ 01 // PROFILE ]</span>
         </div>
         <div className="hidden sm:flex items-center gap-4">
-          <span>FRONTEND &amp; FULLSTACK DEVELOPER</span>
+          <span>FULLSTACK DEVELOPER</span>
           <span className="text-white/20">|</span>
           <span className="text-[var(--lime)]">OVER 5 YEARS OF EXPERIENCE</span>
         </div>
@@ -54,7 +54,7 @@ export function Manifesto() {
           </p>
         </div>
         <div>
-          <span className="text-white uppercase block mb-1">02 / FULLSTACK</span>
+          <span className="text-white uppercase block mb-1">02 / BACKEND</span>
           <p className="leading-relaxed">
             Laravel backend and fullstack architecture, database design, and REST API integration for dynamic enterprise applications.
           </p>
@@ -62,10 +62,7 @@ export function Manifesto() {
         <div className="flex flex-col justify-between">
           <div>
             <span className="text-white uppercase block mb-1">03 / DEVOPS &amp; TOOLS</span>
-            <p className="text-[var(--lime)] font-semibold">GIT // DOCKER // CI/CD // DEBUGGING</p>
-          </div>
-          <div className="text-[10px] text-white/70 pt-2 font-mono">
-            PARAKANMUNCANG, KEC. CIMANGGUNG, KAB. SUMEDANG
+            <p className="leading-relaxed">GIT, DOCKER, CI/CD, DEBUGGING</p>
           </div>
         </div>
       </div>

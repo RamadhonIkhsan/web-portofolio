@@ -270,7 +270,7 @@ export function Hero() {
           <div className="space-y-4">
             <div ref={roleTagRef}>
               <span className="inline-block px-3 py-1 text-xs uppercase tracking-widest font-hud bg-[var(--lime)]/10 text-[var(--lime)] border border-[var(--lime)]/30 select-none">
-                [ 00 // FRONTEND &amp; FULLSTACK DEVELOPER ]
+                [ 00 // FULLSTACK DEVELOPER ]
               </span>
             </div>
             <p
@@ -278,7 +278,7 @@ export function Hero() {
               className="max-w-xl text-base sm:text-lg lg:text-xl font-hud text-[var(--text-dim)] leading-relaxed tracking-wide"
             >
               Over 5 years of expertise in building interactive web applications using
-              React.js and Next.js for Frontend, and Laravel for Fullstack. Experienced in
+              React.js and Next.js and Laravel. Experienced in
               CI/CD and Docker for deployment in production environments.
             </p>
           </div>

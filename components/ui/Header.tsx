@@ -64,7 +64,7 @@ export function Header() {
           </a>
         </div>
 
-        <div className="flex items-center">
+        {/* <div className="flex items-center">
           <button
             type="button"
             onClick={handleSoundToggle}
@@ -96,7 +96,7 @@ export function Header() {
               OFF
             </span>
           </button>
-        </div>
+        </div> */}
 
         <div className="hidden md:flex items-center gap-3 text-[10px] sm:text-[11px] tracking-[0.2em] text-[var(--text-dim)]">
           <span className="tabular-nums text-white/90">
